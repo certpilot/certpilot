@@ -6,7 +6,7 @@
 # carries `replace github.com/certpilot/certpilot/pkg => ../pkg`, which a
 # context rooted at core/ cannot resolve. .dockerignore keeps the context to
 # source — and keeps .env and .certpilot/ out of the builder layer.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 WORKDIR /src
 COPY . .
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags="-s -w ${VERSION:+-X main.version=$VERSION}" \
       -o /out/certpilot-core ./core/cmd/
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Upgraded as well as added: the base image is rebuilt less often than its
 # packages are patched.
